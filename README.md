@@ -8,7 +8,10 @@ Este *Texto* Está em Itálico
 
 Este `Texto` Está Selecionado
 
-# Título 1
+# Sabor
+Projeto integrador para cadastro, atualização, busca e remoção de produtos
+
+> Versão do Node: 24.21.0
 ## Subitítulo 2
 ### Subitítulo 3
 #### Subitítulo 4
