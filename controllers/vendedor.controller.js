@@ -51,19 +51,18 @@ const VendedorController = {
                 localidade_vendedor
             } = req.body;
 
-            const image_vendedor = req.file;
+            const imagem = req.file;
 
             const dados = {
-                Image: `/uploads/${imagem_vendedor.filename}`,
+                imagem_vendedor: `/uploads/${imagem.filename}`,
                 nome_vendedor: nome_vendedor,
                 telefone_vendedor: telefone_vendedor,
                 email_vendedor: email_vendedor,
                 senha_vendedor: senha_vendedor,
                 localidade_vendedor: localidade_vendedor
-
             };
 
-            const [id] = await db('products').insert(dados);
+            const [id] = await db('vendedores').insert(dados);
             res.status(201).json({ mensagem: "Vendedor cadastrado", id });
         } catch (error) {
             res.status(500).json({

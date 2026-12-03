@@ -39,7 +39,7 @@
 
                 <a href="#inicio" class="brand-logo logo">
                     <i class="material-icons left">eco</i>
-                    Sabor da Terra
+                    Sabor da Terra Tapajós
                 </a>
 
                 <!-- Botão do menu mobile -->
@@ -64,27 +64,7 @@
                         </a>
                     </li>
 
-                    <li>
-                        <a href="#favoritos">
-                            <i class="material-icons left">favorite_border</i>
-                            Favoritos
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#contato">
-                            <i class="material-icons left">support_agent</i>
-                            Contato
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#carrinho" class="cart-link modal-trigger" data-target="cartModal">
-                            <i class="material-icons left">shopping_cart</i>
-                            Carrinho
-                            <span id="cartCount" class="badge-cart">0</span>
-                        </a>
-                    </li>
+                   
                 </ul>
             </div>
         </nav>
@@ -125,26 +105,12 @@
         </li>
 
         <li>
-            <a href="#favoritos" class="sidenav-close">
-                <i class="material-icons">favorite_border</i>
-                Favoritos
-            </a>
+            
         </li>
 
-        <li>
-            <a href="#contato" class="sidenav-close">
-                <i class="material-icons">support_agent</i>
-                Contato
-            </a>
-        </li>
+        
 
-        <li>
-            <a href="#!" class="sidenav-close modal-trigger" data-target="cartModal">
-                <i class="material-icons">shopping_cart</i>
-                Carrinho
-                <span id="cartCountMobile" class="new badge badge-mobile">0</span>
-            </a>
-        </li>
+        
     </ul>
 
     <!-- =====================================================
@@ -185,40 +151,11 @@
                     </form>
 
                     <!-- Botão CEP -->
-                    <button type="button" class="cep-button modal-trigger" data-target="cepModal">
-                        <span class="cep-icon-box">
-                            <i class="material-icons">location_on</i>
-                        </span>
-
-                        <span class="cep-text">
-                            <strong id="cepButtonText">Informe seu CEP</strong>
-                            <small>Veja a disponibilidade para sua região</small>
-                        </span>
-
-                        <i class="material-icons cep-arrow">chevron_right</i>
-                    </button>
+                    
                 </div>
 
                 <!-- Card lateral -->
-                <div class="col s12 l4 offset-l1">
-                    <aside class="delivery-card">
-                        <div class="delivery-icon-box">
-                            <i class="material-icons">local_shipping</i>
-                        </div>
-
-                        <h2>Compre com praticidade</h2>
-
-                        <p>
-                            Escolha seus alimentos favoritos, adicione ao carrinho
-                            e monte seu pedido de um jeito simples.
-                        </p>
-
-                        <a href="#produtos" class="btn btn-hero waves-effect waves-light">
-                            Ver produtos
-                            <i class="material-icons right">arrow_downward</i>
-                        </a>
-                    </aside>
-                </div>
+                
             </div>
 
             <!-- Categorias -->
@@ -480,33 +417,7 @@
         </section>
 
         <!-- Chamada final -->
-        <section class="newsletter-section" id="contato">
-            <div class="container">
-                <div class="newsletter-content">
-                    <div>
-                        <span class="section-eyebrow">Novidades da feira</span>
-                        <h2>Receba ofertas e produtos da estação.</h2>
-                        <p>
-                            Cadastre seu e-mail e fique por dentro das novidades
-                            da Sabor da Terra Tapajós.
-                        </p>
-                    </div>
-
-                    <form id="newsletterForm" class="newsletter-form">
-                        <label for="newsletterEmail" class="sr-only">
-                            Seu e-mail
-                        </label>
-
-                        <input id="newsletterEmail" type="email" placeholder="Digite seu melhor e-mail" required>
-
-                        <button class="btn waves-effect waves-light" type="submit">
-                            Quero receber
-                            <i class="material-icons right">send</i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
+        
     </main>
 
     <!-- =====================================================
@@ -549,8 +460,7 @@
                         <li><a href="#inicio">Início</a></li>
                         <li><a href="#produtos">Produtos</a></li>
                         <li><a href="#safra">Safra do mês</a></li>
-                        <li><a href="#!">Como comprar</a></li>
-                        <li><a href="#!">Política de privacidade</a></li>
+                        
                     </ul>
                 </div>
 
@@ -599,41 +509,7 @@
     <!-- =====================================================
          MODAL: CEP
          ===================================================== -->
-    <div id="cepModal" class="modal">
-        <div class="modal-content">
-            <button type="button" class="modal-close close-modal" aria-label="Fechar modal">
-                <i class="material-icons">close</i>
-            </button>
-
-            <div class="modal-icon">
-                <i class="material-icons">location_on</i>
-            </div>
-
-            <h4>Informe seu CEP</h4>
-
-            <p>
-                Digite o CEP para verificarmos a disponibilidade de entrega para
-                a sua região.
-            </p>
-
-            <form id="cepForm">
-                <div class="input-field">
-                    <i class="material-icons prefix">place</i>
-
-                    <input id="cepInput" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
-
-                    <label for="cepInput" class="active">
-                        CEP de entrega
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-full waves-effect waves-light">
-                    Verificar disponibilidade
-                    <i class="material-icons right">arrow_forward</i>
-                </button>
-            </form>
-        </div>
-    </div>
+    
 
     <!-- =====================================================
          MODAL: CARRINHO

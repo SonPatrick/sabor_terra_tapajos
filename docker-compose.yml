@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mysql_sabor_tapajos
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "senhaADMIN"
+      MYSQL_DATABASE: "site_db"
+      MYSQL_USER: "usuario"
+      MYSQL_PASSWORD: "senhaUSUARIO"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./msql_data:/var/lib/mysql
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"

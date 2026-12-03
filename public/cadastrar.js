@@ -1,29 +1,68 @@
 const formCadastro = document.getElementById("formCadastro");
+const btnCadastrar = document.getElementById("btnCadastrar");
 
-formCadastro.addEventListener("submit", async(event) => {
+formCadastro.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    // Verifica se todos os campos obrigatórios foram preenchidos
+    if (!formCadastro.checkValidity()) {
+        formCadastro.reportValidity();
+        return;
+    }
 
+    // Captura os dados do formulário
     const dados = new FormData(formCadastro);
+    console.log(`Formulário -> ${JSON.stringify(dados)}`);
 
-        try {
-        const response = await fetch("http://localhost:3000/api/vendedor/cadastrar", {
-            method: "POST",
-            body: dados
-        });
+    console.info(JSON.stringify(dados));
+
+    // Desabilita o botão para evitar envios duplicados
+    btnCadastrar.disabled = true;
+    btnCadastrar.textContent = "Cadastrando...";
+
+    try {
+        const response = await fetch(
+            "http://localhost:3000/api/vendedor/cadastrar",
+            {
+                method: "POST",
+                body: dados
+            }
+        );
 
         const resultado = await response.json();
-        
-        if(!response.ok){
-            throw new Error(resultado.mensagem);
+        console.log(`resultado do cadastro -> ${JSON.stringify(response)}`);
+
+        // Verifica se ocorreu algum erro no cadastro
+        if (!response.ok) {
+            throw new Error(
+                resultado.mensagem ||
+                resultado.error ||
+                "Erro ao cadastrar vendedor."
+            );
         }
 
-        console.log(resultado);
-        //mostra um alerta com uma mensagem
+        // Mostra mensagem de sucesso
         alert(resultado.mensagem);
-        formProduto.reset(); //zera todos os campos do formulario HTML
-    } catch (error) {
-        console.log(error);
 
+        // Limpa os campos do formulário
+        formCadastro.reset();
+
+        // Redireciona para a página de login
+        window.location.href = "entrar.html";
+
+    } catch (error) {
+
+        console.error("Erro ao cadastrar vendedor:", error);
+
+        alert(error.message || "Não foi possível realizar o cadastro.");
+
+    } finally {
+
+        // Reativa o botão
+        btnCadastrar.disabled = false;
+        btnCadastrar.innerHTML = `
+            Cadastrar
+            <i class="material-icons">arrow_forward</i>
+        `;
     }
 });
