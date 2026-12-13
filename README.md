@@ -36,7 +36,11 @@ CTRL + C : encerra o comando no terminal a força# sabor
 ---
 # Deploy (Docker / Render.com)
 
-**Local com Docker:** `docker compose up --build` → http://localhost:3000 (MySQL incluído, tabelas criadas automaticamente).
+**Local com Docker:** `docker compose up -d --build` → http://localhost:3000 (MySQL incluído, tabelas criadas automaticamente).
+- Banco e imagens ficam em volumes do Docker (`mysql_data`, `uploads_data`) e **persistem** após `docker compose down` ou reinício do computador.
+- `docker compose down -v` apaga os volumes (zera tudo). Logs: `docker compose logs -f app`.
+- MySQL acessível no computador em `localhost:3307` (usuário `usuario`, senha `senhaUSUARIO`, banco `site_db`).
+- Backup do banco: `docker compose exec mysql mysqldump -uroot -psenhaADMIN site_db > backup.sql`
 
 **Render:** envie o projeto ao GitHub (sem o `.env`) → *New + → Blueprint* → selecione o repositório. O `render.yaml` cria o web service (Docker) e o PostgreSQL, e injeta `DATABASE_URL`.
 Para usar um Postgres já existente, crie o web service manualmente (Runtime: Docker) e defina `AMBIENTE=prod` e `DATABASE_URL` (Internal Database URL).
