@@ -20,33 +20,37 @@ const rotasCooperativaVendedor = require("./routes/cooperativa_vendedor.route.js
 const app = express();//Inicializa o servidor express
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
-app.use(helmet());//Protege o cabeçalho das request
 app.use(cors());
 app.use(morgan('dev'));
+
+//Protege o cabeçalho das request (um único helmet, antes das rotas e dos arquivos estáticos)
+app.use(
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                defaultSrc: [ "'self'" ],
+                //As páginas usam CDNs (Materialize, Google Fonts, Unsplash) e scripts/estilos inline
+                scriptSrc: [ "'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com" ],
+                scriptSrcAttr: [ "'unsafe-inline'" ],
+                styleSrc: [ "'self'", "'unsafe-inline'", "https:" ],
+                fontSrc: [ "'self'", "data:", "https:" ],
+                imgSrc: [ "'self'", "data:", "blob:", "https:" ],
+                connectSrc: [ "'self'" ],
+                baseUri: [ "'self'" ],
+                formAction: [ "'self'" ],
+                frameAncestors: [ "'self'" ],
+                //Padrão do helmet que força http -> https e quebra CSS/JS ao acessar por http://IP
+                upgradeInsecureRequests: null
+            }
+        }
+    })
+);
 
 //Cria um ponto para uso das Rotas
 app.use("/api", rotasVendedor);
 app.use("/api", rotasProduto);
 app.use("/api", rotasCooperativa);
 app.use("/api", rotasCooperativaVendedor);
-app.use(
-    helmet({
-        contentSecurityPolicy: {
-            directives: {
-                defaultSrc: ["'self'"],
-                imgSrc: [ "'self'", "data:", "blob:" ],
-                //scriptSrc: [ "'self'" ], //Script Source = Origem dos Scripts ; Self = do próprio servidor/projeto
-                //styleSrc: [ "'self'", "'unsafe-inline'" ],
-                //connectSrc: [ "'self'" ],
-                //objectSrc: [ "'none'" ],
-                baseUri: [ "'self'" ],
-                formAction: [ "'self'" ],
-                frameAncestors: [ "'self'" ]
-            }
-        }
-    })
-);
-
 app.get("/status", async (req, res)=>{
     res.json({mensagem: "Funcionando", status: 200});
 });
