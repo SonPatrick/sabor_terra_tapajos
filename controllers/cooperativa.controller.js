@@ -8,7 +8,7 @@ const CooperativaController = {
      */
     async cadastrar(req, res){
         try {
-            const [id] = await db ('cooperativas').insert(req.body);
+            const id = await db.inserir('cooperativas', req.body, 'id_cooperativa');
             res.status(201).json({mensagem: "cooperativa cadastrado", id});
         } catch (error) {
           res.status(500).json({

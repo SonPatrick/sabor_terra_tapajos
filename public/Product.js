@@ -5,10 +5,8 @@ formProduto.addEventListener("submit", async (Event) => {
 
     const dados = new FormData(formProduto);
 
-    console.info(JSON.stringify(dados));
-
     try {
-        const response = await fetch("http://localhost:3000/api/produto/cadastrar", {
+        const response = await fetch("/api/produto/cadastrar", {
             method: "POST",
             body: dados
         });
@@ -24,7 +22,7 @@ formProduto.addEventListener("submit", async (Event) => {
         alert(resultado.mensagem);
         formProduto.reset(); //zera todos os campos do formulario HTML
     } catch (error) {
-        console.log(error);
-
+        console.error(error);
+        alert(error.message || "Não foi possível cadastrar o produto.");
     }
 });

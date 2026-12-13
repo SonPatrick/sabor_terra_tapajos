@@ -7,7 +7,7 @@ formEntrar.addEventListener("submit", async(Event) =>{
     const objeto = Object.fromEntries(dados);
 
         try {
-        const response = await fetch("http://localhost:3000/api/vendedor/entrar", {
+        const response = await fetch("/api/vendedor/entrar", {
             method: "POST",
             headers:{ "Content-Type": "application/json"},
             body: JSON.stringify(objeto)
@@ -26,7 +26,7 @@ formEntrar.addEventListener("submit", async(Event) =>{
 
         window.location.href=  'painel.html';
     } catch (error) {
-        console.log(error);
-
+        console.error(error);
+        alert(error.message || "Não foi possível entrar.");
     }
 });

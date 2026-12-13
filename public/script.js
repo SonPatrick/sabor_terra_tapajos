@@ -1,4 +1,4 @@
-const ROTA = "http://localhost:3000/api/produto/listar";
+const ROTA = "/api/produto/listar";
 
 document.addEventListener("DOMContentLoaded", carregarProdutos);
 

@@ -8,7 +8,7 @@ const CooperativaVendedorController = {
    */
   async adicionar(req, res) {
     try {
-      const [id] = await db("cooperativas_vendedores").insert(req.body);
+      const id = await db.inserir("cooperativas_vendedores", req.body, "id_cooperativa_vendedor");
       res.status(201).json({ mensagem: "vendedor adicionado", id });
     } catch (error) {
       res.status(500).json({

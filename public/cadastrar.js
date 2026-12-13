@@ -12,9 +12,6 @@ formCadastro.addEventListener("submit", async (event) => {
 
     // Captura os dados do formulário
     const dados = new FormData(formCadastro);
-    console.log(`Formulário -> ${JSON.stringify(dados)}`);
-
-    console.info(JSON.stringify(dados));
 
     // Desabilita o botão para evitar envios duplicados
     btnCadastrar.disabled = true;
@@ -22,7 +19,7 @@ formCadastro.addEventListener("submit", async (event) => {
 
     try {
         const response = await fetch(
-            "http://localhost:3000/api/vendedor/cadastrar",
+            "/api/vendedor/cadastrar",
             {
                 method: "POST",
                 body: dados
@@ -30,7 +27,6 @@ formCadastro.addEventListener("submit", async (event) => {
         );
 
         const resultado = await response.json();
-        console.log(`resultado do cadastro -> ${JSON.stringify(response)}`);
 
         // Verifica se ocorreu algum erro no cadastro
         if (!response.ok) {

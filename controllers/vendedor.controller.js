@@ -62,7 +62,7 @@ const VendedorController = {
                 localidade_vendedor: localidade_vendedor
             };
 
-            const [id] = await db('vendedores').insert(dados);
+            const id = await db.inserir('vendedores', dados, 'id_vendedor');
             res.status(201).json({ mensagem: "Vendedor cadastrado", id });
         } catch (error) {
             res.status(500).json({

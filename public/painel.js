@@ -1,7 +1,7 @@
 
 // Mesma origem do backend: mantenha vazio.
-// Outra origem: por exemplo, "http://localhost:3000".
-const SERVER_ORIGIN = "http://localhost:3000";
+// Outra origem: por exemplo, "https://api.exemplo.com".
+const SERVER_ORIGIN = "";
 const API_BASE = `${SERVER_ORIGIN}/api/`;
 
 const $ = (id) => document.getElementById(id);

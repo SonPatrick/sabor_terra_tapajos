@@ -8,7 +8,7 @@ const ProdutoController = {
      */
     async cadastrar(req, res){
         try {
-            const [id] = await db ('produtos').insert(req.body);
+            const id = await db.inserir('produtos', req.body, 'id_produto');
             res.status(201).json({mensagem: "produto cadastrado", id});
         } catch (error) {
           res.status(500).json({
@@ -42,7 +42,7 @@ const ProdutoController = {
      * @param {*} res 
      */
     async apagar(req, res){
-        await db('Produtos').where({id_produto: req.params.id_produto}).del();
+        await db('produtos').where({id_produto: req.params.id_produto}).del();
          res.json({mensagem:"Produto removido!"});
     },
 };

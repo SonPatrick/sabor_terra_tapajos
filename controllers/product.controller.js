@@ -35,7 +35,7 @@ const ProductController = {
                 badge: badge
             };
 
-            const [id] = await db('products').insert(dados);
+            const id = await db.inserir('products', dados, 'id');
 
             res.status(201).json({ mensagem: "produto cadastrado", id });
         } catch (error) {

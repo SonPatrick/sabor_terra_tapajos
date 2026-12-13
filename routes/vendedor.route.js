@@ -5,10 +5,10 @@ const multer = require("multer"); // 1. chamar o multer para o codigo
 const fs = require('fs'); //2. chamar o file stream(leitor de arquivo)
 const VendedorController = require("../controllers/vendedor.controller");
 
-const uploadDir = path.join(__dirname, '..', '/uploads'); // 3. definir pasta 
+const uploadDir = process.env.UPLOAD_DIR || path.join(__dirname, '..', 'uploads'); // 3. definir pasta 
 //4. verifica se a pasta de de arquivos não existe no servidor
 if (!fs.existsSync(uploadDir)) {
-    fs.mkdir(uploadDir); //5... se não existir ele cria ela
+    fs.mkdirSync(uploadDir, { recursive: true }); //5... se não existir ele cria ela
 }
 //6.configura as informações de arquivos para upload
 const storage = multer.diskStorage({
@@ -25,7 +25,7 @@ const upload = multer({
     fileFilter: (req, file, cb) => {
         const ok = ['image/jpg', 'image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype);
 
-        cb(ok ? null : new Error('Apenas JPG, JPEG e PNG'), ok);
+        cb(ok ? null : new Error('Apenas JPG, JPEG, PNG e WEBP'), ok);
     }
 });
 
