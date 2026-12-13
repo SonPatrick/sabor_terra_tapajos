@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Acesse sua conta e acompanhe pedidos, entregas e ofertas exclusivas.">
-    <title>Entrar | Verdinha</title>
+    <title>Entrar</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
     <style>
@@ -609,12 +612,13 @@
         }
     </style>
 </head>
+
 <body>
     <main class="login-page">
         <section class="login-visual" aria-labelledby="login-title">
-            <a class="login-brand" href="/" aria-label="Voltar para a página inicial da Verdinha">
+            <a class="login-brand" href="./index.html" aria-label="Voltar para a página inicial">
                 <i class="material-icons" aria-hidden="true">eco</i>
-                Verdinha
+                Entrar
             </a>
 
             <div class="login-visual-content">
@@ -695,17 +699,8 @@
 
                         <div class="input-wrapper">
                             <i class="material-icons leading-icon" aria-hidden="true">person_outline</i>
-                            <input
-                                class="form-input"
-                                id="email"
-                                name="email"
-                                type="email"
-                                autocomplete="email"
-                                inputmode="email"
-                                placeholder="seu@email.com"
-                                aria-describedby="emailError"
-                                required
-                            >
+                            <input class="form-input" id="email" name="email" type="email" autocomplete="email"
+                                inputmode="email" placeholder="seu@email.com" aria-describedby="emailError" required>
                         </div>
 
                         <p class="field-error" id="emailError">
@@ -722,24 +717,11 @@
 
                         <div class="input-wrapper">
                             <i class="material-icons leading-icon" aria-hidden="true">lock_outline</i>
-                            <input
-                                class="form-input"
-                                id="senha"
-                                name="senha"
-                                type="password"
-                                autocomplete="current-password"
-                                placeholder="Digite sua senha"
-                                aria-describedby="senhaError"
-                                minlength="6"
-                                required
-                            >
-                            <button
-                                class="toggle-password"
-                                id="toggleSenha"
-                                type="button"
-                                aria-label="Mostrar senha"
-                                aria-pressed="false"
-                            >
+                            <input class="form-input" id="senha" name="senha" type="password"
+                                autocomplete="current-password" placeholder="Digite sua senha"
+                                aria-describedby="senhaError" minlength="6" required>
+                            <button class="toggle-password" id="toggleSenha" type="button" aria-label="Mostrar senha"
+                                aria-pressed="false">
                                 <i class="material-icons" id="toggleSenhaIcon" aria-hidden="true">visibility</i>
                             </button>
                         </div>
@@ -770,11 +752,11 @@
                     </button>
                 </form>
 
-               
+
 
                 <p class="create-account">
                     Ainda não tem uma conta?
-                    <a href="./cadastro.html">Criar conta</a>
+                    <a href="./cadastrar.html">Criar conta</a>
                 </p>
             </div>
         </section>
@@ -782,4 +764,5 @@
 
     <script src="./entrar.js"></script>
 </body>
+
 </html>
